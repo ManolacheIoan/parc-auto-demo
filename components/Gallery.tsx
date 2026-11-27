@@ -3,7 +3,7 @@ import { AnimatePresence, m, type PanInfo } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { Art } from "@/content/site";
-import { img, srcSet } from "@/lib";
+import { BASE, img, srcSet } from "@/lib";
 import { CarArt } from "./CarArt";
 
 export type Shot = { name: string | null; alt: string };
@@ -68,7 +68,7 @@ export function Gallery({ shots, art }: { shots: Shot[]; art: Art }) {
               className={`relative block aspect-[3/2] w-full overflow-hidden rounded-lg ring-2 transition ${k === i ? "ring-cobalt" : "opacity-70 ring-transparent hover:opacity-100"}`}>
               {s.name ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={img(s.name, 480)} alt="" width={480} height={320} loading="lazy" className="h-full w-full object-cover" />
+                <img src={`${BASE}/images/${s.name}-240.webp`} alt="" width={240} height={160} loading="lazy" className="h-full w-full object-cover" />
               ) : <CarArt art={art} label="" className="h-full w-full [&_.photo-badge]:hidden" />}
             </button>
           </li>

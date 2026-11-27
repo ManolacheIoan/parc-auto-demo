@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { ArrowLeft, Check, MessageCircle, Phone } from "lucide-react";
 import { masini, site, wa, type Masina } from "@/content/site";
-import { SITE_URL, carUrl, euro, fmt, og, titlu } from "@/lib";
+import { SITE_URL, carUrl, euro, fmt, img, og, srcSet, titlu } from "@/lib";
 import { Gallery, type Shot } from "@/components/Gallery";
 import { Calculator } from "@/components/Calculator";
 import { Counter } from "@/components/Counter";
@@ -46,6 +47,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const m = find((await params).slug);
   if (!m) notFound();
   const t = titlu(m);
+  if (m.foto) preload(img(m.foto), { as: "image", imageSrcSet: srcSet(m.foto), imageSizes: "(min-width: 1024px) 60vw, 100vw", fetchPriority: "high" });
   const shots: Shot[] = [
     { name: m.foto, alt: `${t}, ${m.culoare.toLowerCase()}, exterior (fotografie orientativă)` },
     ...m.galerie.map((g) => ({ name: g, alt: { int1: "Interior: volan și bord", bord: "Bord și volan", volan: "Volan și instrumentele de bord", consola: "Consola centrală cu ecran", cutie: "Schimbătorul de viteze și consola", int2: "Scaune față din piele", far: "Detaliu far LED" }[g] ?? "Detaliu" })),

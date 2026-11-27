@@ -52,6 +52,8 @@ for (const [name, job] of Object.entries(jobs)) {
     if (w > meta.width) continue;
     await sharp(graded).resize({ width: w }).webp({ quality: w > 1000 ? 68 : w > 500 ? 64 : 70, effort: 6 }).toFile(`public/images/${name}-${w}.webp`);
   }
+  // miniatură pentru galerie (căsuțe de ~70–130 px)
+  await sharp(graded).resize({ width: 240 }).webp({ quality: 62, effort: 6 }).toFile(`public/images/${name}-240.webp`);
   out[name] = [meta.width, meta.height];
 }
 console.log(JSON.stringify(out));
