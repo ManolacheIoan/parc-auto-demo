@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${small || open ? "border-line bg-white/92 backdrop-blur-md" : "border-transparent bg-white"}`}>
       <div className={`bar mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 transition-[height] duration-300 sm:px-8 ${small ? "h-16" : "h-[4.75rem]"}`}>
-        <Link href="/" aria-label="DriveLine Auto — prima pagină" onClick={() => setOpen(false)}><Logo /></Link>
+        <Link href="/" onClick={() => setOpen(false)}><Logo /></Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (

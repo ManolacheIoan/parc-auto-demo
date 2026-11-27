@@ -34,12 +34,12 @@ export function Hero() {
       <div className="on-dark relative isolate overflow-hidden rounded-[1.75rem] bg-grafit">
         {/* poza: mașina intră discret în cadru, apoi parallax la scroll */}
         <m.div style={{ y }} className="absolute inset-0 -z-10">
-          <m.div initial={{ x: "-7%", scale: 1.06 }} animate={{ x: "0%", scale: 1 }} transition={{ duration: 1.6, ease: [0.16, 0.84, 0.24, 1] }} className="h-full w-full">
+          <div className="hero-enter h-full w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img("hero")} srcSet={srcSet("hero")} sizes="100vw" alt="SUV argintiu parcat lateral, în lumină de zi"
               width={2000} height={1325} fetchPriority="high" decoding="sync"
               className="h-full w-full object-cover object-[72%_60%] sm:object-[70%_62%]" />
-          </m.div>
+          </div>
         </m.div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(18_20_23/.86)_0%,rgb(18_20_23/.55)_45%,rgb(18_20_23/.25)_70%,rgb(18_20_23/.85)_100%)] lg:bg-[linear-gradient(90deg,rgb(18_20_23/.92)_0%,rgb(18_20_23/.72)_35%,rgb(18_20_23/.1)_65%,rgb(18_20_23/.35)_100%)]" />
         <span className="photo-badge !bottom-auto !left-auto top-3 right-3">Foto stock · exemplu</span>

@@ -97,7 +97,7 @@ export function Form({ fields, subject, waIntro, submitLabel, dark = false }: {
             <span className={dark ? "text-white" : "text-ink"}>Formular demonstrativ: datele nu au fost trimise nicăieri (endpoint Formspree de completat). Pe site-ul real, cererea ajunge pe e-mailul firmei. Poți folosi butonul WhatsApp, care are mesajul deja completat.</span>
           </p>
         )}
-        {state === "ok" && <p className="flex gap-2 font-semibold text-[#128c4a]"><Check aria-hidden="true" className="h-5 w-5" />Mulțumim! Te sunăm în cel mai scurt timp.</p>}
+        {state === "ok" && <p className="flex gap-2 font-semibold text-[#0d7a3e]"><Check aria-hidden="true" className="h-5 w-5" />Mulțumim! Te sunăm în cel mai scurt timp.</p>}
         {state === "fail" && <p className="field-err">Nu am putut trimite. Încearcă din nou sau sună-ne la {site.telefon.afisat}.</p>}
       </div>
     </form>

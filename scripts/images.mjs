@@ -50,7 +50,7 @@ for (const [name, job] of Object.entries(jobs)) {
   const meta = await sharp(graded).metadata();
   for (const w of WIDTHS) {
     if (w > meta.width) continue;
-    await sharp(graded).resize({ width: w }).webp({ quality: w > 1000 ? 70 : 74, effort: 6 }).toFile(`public/images/${name}-${w}.webp`);
+    await sharp(graded).resize({ width: w }).webp({ quality: w > 1000 ? 68 : w > 500 ? 64 : 70, effort: 6 }).toFile(`public/images/${name}-${w}.webp`);
   }
   out[name] = [meta.width, meta.height];
 }

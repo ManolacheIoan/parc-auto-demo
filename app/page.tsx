@@ -1,3 +1,5 @@
+import { preload } from "react-dom";
+import { img, srcSet } from "@/lib";
 import { Clock, ExternalLink, Mail, MapPin, Phone, Star } from "lucide-react";
 import { deCe, servicii, site } from "@/content/site";
 import { Hero } from "@/components/Hero";
@@ -23,6 +25,7 @@ const vindeFields: Field[] = [
 ];
 
 export default function Home() {
+  preload(img("hero"), { as: "image", imageSrcSet: srcSet("hero"), imageSizes: "100vw", fetchPriority: "high" });
   return (
     <>
       <Hero />

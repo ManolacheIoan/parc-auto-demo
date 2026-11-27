@@ -55,6 +55,15 @@ export function Stock() {
     return () => window.removeEventListener("stoc:filtre", on);
   }, []);
 
+  useEffect(() => {
+    if (!panel) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setPanel(false);
+    window.addEventListener("keydown", k);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", k); document.body.style.overflow = prev; };
+  }, [panel]);
+
   const list = useMemo(() => {
     const r = masini.filter((x) =>
       (!f.marca || x.marca === f.marca) && x.pret <= f.pret && (!f.an || x.an >= f.an) && (!f.km || x.km <= f.km) &&
@@ -107,7 +116,7 @@ export function Stock() {
         <div className="mt-2 flex flex-wrap gap-2">{caroserii.map((c) => <Chip key={c} on={f.car.includes(c)} onClick={() => set({ car: toggle(f.car, c) })}>{c}</Chip>)}</div>
       </fieldset>
       <button type="button" onClick={() => setF({ ...empty, sort: f.sort })} disabled={!active}
-        className="inline-flex items-center gap-2 text-[14px] font-semibold text-cobalt disabled:text-muted/70"><RotateCcw aria-hidden="true" className="h-4 w-4" />Resetează filtrele</button>
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg pr-2 text-[14px] font-semibold text-cobalt disabled:text-muted/70"><RotateCcw aria-hidden="true" className="h-4 w-4" />Resetează filtrele</button>
     </div>
   );
 
@@ -133,10 +142,10 @@ export function Stock() {
 
         <m.ul layout className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
-            {list.map((x, i) => (
+            {list.map((x) => (
               <m.li key={x.slug} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, ease: [0.22, 0.8, 0.24, 1] }}>
-                <CarCard m={x} priority={i < 1} />
+                <CarCard m={x} />
               </m.li>
             ))}
           </AnimatePresence>
@@ -157,7 +166,7 @@ export function Stock() {
             <button type="button" aria-label="Închide filtrele" className="absolute inset-0 bg-grafit/60" onClick={() => setPanel(false)} />
             <m.div id="filtre-mobil" role="dialog" aria-modal="true" aria-label="Filtre stoc" initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 32, stiffness: 320 }}
-              onKeyDown={(e) => e.key === "Escape" && setPanel(false)}
+
               className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-white p-5 pb-8">
               <div className="mb-5 flex items-center justify-between">
                 <p className="font-display text-2xl font-bold">Filtre</p>
